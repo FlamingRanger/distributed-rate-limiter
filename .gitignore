@@ -1,0 +1,14 @@
+# Go
+*.test
+*.out
+coverage.*
+bin/
+# Node / Next.js
+node_modules/
+.next/
+# Env & OS
+.env
+.env.*
+.DS_Store
+# Benchmarks output
+benchmarks/results/
