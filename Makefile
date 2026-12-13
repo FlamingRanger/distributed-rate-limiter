@@ -28,3 +28,5 @@ bench:
 
 chaos:
 	@echo "Redis chaos test arrives in Phase 6"
+redis-up:
+	docker compose -f deploy/docker-compose.yml up -d --wait redis
