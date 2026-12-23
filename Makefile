@@ -30,3 +30,10 @@ chaos:
 	@echo "Redis chaos test arrives in Phase 6"
 redis-up:
 	docker compose -f deploy/docker-compose.yml up -d --wait redis
+
+# [FILE: Makefile — append at the end]
+limiter-test: redis-up
+	cd gateway && go test -race -count=1 -v ./internal/limiter/
+
+outage: redis-up
+	cd gateway && OUTAGE_TEST=1 go test -race -count=1 -v -run TestOutage ./internal/limiter/
