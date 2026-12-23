@@ -33,6 +33,7 @@ type Policy struct {
 	Limit        int64
 	RefillPerSec float64
 	Window       time.Duration
+	OnFailure    FailurePolicy
 }
 
 // Validate reports whether the policy can be safely sent to a limiter.
