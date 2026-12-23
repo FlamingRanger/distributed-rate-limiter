@@ -21,3 +21,14 @@ make down
 
 > Status: Phase 1 (scaffold). Rate limiting, circuit breaker, dynamic rules,
 > dashboard and benchmarks land in subsequent PRs.
+
+## Gateway API (Phase 4)
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /admin/rules` | Current rule set |
+| `PUT /admin/rules` | Replace rules (bearer `ADMIN_TOKEN`), applied to all nodes live |
+| `GET /admin/metrics` | Counters, proxy overhead percentiles and breaker state for one node |
+| `GET /metrics` | The same in Prometheus format |
+
+Try it: `make up`, then `make burst`, `make rules-put`, `make burst`.
