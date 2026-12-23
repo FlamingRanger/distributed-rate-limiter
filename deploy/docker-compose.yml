@@ -40,12 +40,17 @@ services:
 
   gateway-1: &gateway
     build: ../gateway
-    environment:
+    environment: &gateway-env
       PORT: "9000"
       NODE_ID: gateway-1
       UPSTREAM_SEARCH: http://search-service:8081
       UPSTREAM_CORE: http://core-api:8080
       REDIS_ADDR: redis:6379
+      GATEWAY_REPLICAS: "2"
+      TRUSTED_PROXY_HOPS: "1"
+      API_KEYS: ${API_KEYS:-demo-pro-key:pro}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-dev-admin-token}
+      CORS_ALLOWED_ORIGIN: ${CORS_ALLOWED_ORIGIN:-http://localhost:3000}
     depends_on:
       redis:
         condition: service_healthy
@@ -62,11 +67,8 @@ services:
   gateway-2:
     <<: *gateway
     environment:
-      PORT: "9000"
+      <<: *gateway-env
       NODE_ID: gateway-2
-      UPSTREAM_SEARCH: http://search-service:8081
-      UPSTREAM_CORE: http://core-api:8080
-      REDIS_ADDR: redis:6379
 
   nginx:
     image: nginx:1.27-alpine
@@ -79,13 +81,3 @@ services:
         condition: service_healthy
       gateway-2:
         condition: service_healthy
-
-  # Enabled in Phase 5 once dashboard/Dockerfile exists:
-  # dashboard:
-  #   build: ../dashboard
-  #   environment:
-  #     GATEWAY_URL: http://nginx
-  #   ports:
-  #     - "3000:3000"
-  #   depends_on:
-  #     - nginx

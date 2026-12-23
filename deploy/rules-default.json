@@ -1,0 +1,40 @@
+{
+  "rules": [
+    {
+      "id": "pro-search-burst",
+      "match": {
+        "route_prefix": "/v1/search",
+        "tier": "pro"
+      },
+      "algorithm": "token_bucket",
+      "capacity": 100,
+      "refill_rate_per_sec": 20,
+      "failure_policy": "fallback_local",
+      "upstream": "http://search-service:8081"
+    },
+    {
+      "id": "anon-search-burst",
+      "match": {
+        "route_prefix": "/v1/search",
+        "tier": "anonymous"
+      },
+      "algorithm": "token_bucket",
+      "capacity": 10,
+      "refill_rate_per_sec": 1,
+      "failure_policy": "fallback_local",
+      "upstream": "http://search-service:8081"
+    },
+    {
+      "id": "default-ip-limit",
+      "match": {
+        "route_prefix": "/",
+        "tier": "anonymous"
+      },
+      "algorithm": "sliding_window",
+      "limit": 60,
+      "window_sec": 60,
+      "failure_policy": "fail_open",
+      "upstream": "http://core-api:8080"
+    }
+  ]
+}
