@@ -18,9 +18,10 @@ make down
 | 8080 | core-api upstream (direct, for baselines) |
 | 8081 | search-service upstream (direct, for baselines) |
 | 6379 | Redis |
+| 3000 | Dashboard |
 
-> Status: Phase 1 (scaffold). Rate limiting, circuit breaker, dynamic rules,
-> dashboard and benchmarks land in subsequent PRs.
+> Status: rate limiting, circuit breaker, dynamic rules, admin API and dashboard
+> are in place. Benchmarks and CI land in a later PR.
 
 ## Gateway API (Phase 4)
 
@@ -32,3 +33,17 @@ make down
 | `GET /metrics` | The same in Prometheus format |
 
 Try it: `make up`, then `make burst`, `make rules-put`, `make burst`.
+
+## Dashboard
+
+`make up`, then open <http://localhost:3000>. Use `localhost`, not `127.0.0.1`,
+or CORS blocks the page.
+
+It shows live metrics per gateway node, edits rules (the local admin token is
+`dev-admin-token`) and sends burst or steady traffic through the gateway.
+
+The browser calls the gateway directly, so the gateway address is fixed when the
+dashboard is built: set `PUBLIC_GATEWAY_URL` for Compose, or
+`NEXT_PUBLIC_GATEWAY_URL` for a build outside Docker.
+
+Dashboard tests (needs Node 20.9+): `(cd dashboard && npm ci && npm test && npm run typecheck && npm run build)`.

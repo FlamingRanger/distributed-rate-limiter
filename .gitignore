@@ -12,3 +12,5 @@ node_modules/
 .DS_Store
 # Benchmarks output
 benchmarks/results/
+next-env.d.ts
+*.tsbuildinfo
