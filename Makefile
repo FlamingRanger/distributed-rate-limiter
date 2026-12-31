@@ -32,7 +32,6 @@ chaos:
 redis-up:
 	docker compose -f deploy/docker-compose.yml up -d --wait redis
 
-# [FILE: Makefile — append at the end]
 limiter-test: redis-up
 	cd gateway && go test -race -count=1 -v ./internal/limiter/
 
